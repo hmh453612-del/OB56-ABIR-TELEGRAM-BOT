@@ -1,76 +1,22 @@
-# Free Fire Guild Bot (TCP)
+# OB56 Telegram Admin — Render Web Service
 
-**Version:** OB55
+এই প্যাকেজটি Telegram Admin Bot-এর সঙ্গে একটি ছোট HTTP health endpoint চালায়, যাতে Render-এর **Web Service** হিসেবে deploy করা যায়।
 
-A Python-based project demonstrating TCP socket communication, structured data handling, and automation concepts using a Free Fire–style guild bot as a learning example.
+## Render settings
+- New → Web Service (অথবা Blueprint দিয়ে `render.yaml`)
+- Runtime: Python
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `python bot.py`
+- Environment Variables:
+  - `BOT_TOKEN`: BotFather token
+  - `ADMIN_IDS`: Telegram numeric user ID; একাধিক হলে comma দিয়ে
+  - `DATA_FILE`: `data/state.json` (ঐচ্ছিক; default একই)
 
-This repository is intended strictly for educational and research purposes.
+Render স্বয়ংক্রিয়ভাবে `PORT` দেয়; অ্যাপ `0.0.0.0:$PORT`-এ HTTP server চালায়।
+Health check: `/health`
 
----
+## গুরুত্বপূর্ণ সীমাবদ্ধতা
+এই সংস্করণে Telegram Admin Panel, ১–৩০ স্কোয়াড কনফিগারেশন এবং HTTP health endpoint আছে। এটি মূল ZIP-এর Guest Account Generator, গেম সার্ভার লগইন, ম্যাচ চালানো বা Guild Glory পরিবর্তনের ইঞ্জিন সংযুক্ত করে না।
 
-## ✨ Features
-
-- Compatible with Free Fire OB55 (experimental)
-- TCP-based networking using Python sockets
-- Clean and modular project structure
-- Protocol Buffers (.pb2) for data serialization
-- Separate API handling logic
-- Useful for networking and backend learning
-
----
-
-## 📁 Project Structure
-
-```
-free-fire-guild-bot-tcp/
-│
-├── app.py               # Main entry point
-├── APIS/                # API logic modules
-├── Pb2/                 # Protocol Buffer generated files
-├── requirements.txt     # Dependencies
-├── README.md            # Documentation
-```
-
----
-
-## 🛠 Requirements
-
-- Python 3.8 or higher
-- pip (Python package manager)
-
-Install dependencies:
-
-```
-pip install -r requirements.txt
-```
-
----
-
-## ▶ Run the Project
-
-```
-python app.py
-```
-
-Ensure all dependencies and files are properly installed before running.
-
----
-
-## ⚠ Disclaimer
-
-- Free Fire is a registered trademark of Garena
-- This project is not affiliated with or endorsed by Garena
-- Bots, automation, or reverse-engineered communication may violate game Terms of Service
-
-This repository is shared strictly for educational purposes.  
-Use at your own risk.
-
----
-
-## ⭐ Support
-
-If this project helped you learn something, consider starring the repository.
-
----
-
-**Author:** SM
+## Free plan note
+Free Web Services ঘুমিয়ে যেতে পারে এবং local filesystem স্থায়ী নয়। তাই JSON state restart/redeploy হলে হারাতে পারে। Persistent Disk সাধারণত paid plan-এ পাওয়া যায়। বটের নিরবচ্ছিন্ন কাজ বা স্থায়ী state দরকার হলে উপযুক্ত paid hosting/storage বিবেচনা করুন।

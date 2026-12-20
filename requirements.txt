@@ -1,14 +1,2 @@
-requests
-httpx
-google
-protobuf
-pycryptodome
-psutil
-PyJWT
-urllib3
-protobuf-decoder
-pytz
-aiohttp
-cfonts
-flask
-python-telegram-bot>=21,<23
+python-telegram-bot==21.10
+aiohttp==3.11.11
